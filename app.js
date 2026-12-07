@@ -15,10 +15,6 @@
         { in: 4, share: 2 },
         { in: 2, share: 1 },
       ],
-      recorder: "运营-小陈",
-      note: "【样本】周报示例数据",
-      id: "c554f58f-234e-51b5-9e43-477b2f133106",
-      sample: true,
     },
     {
       date: "2026-12-05",
@@ -32,10 +28,6 @@
         { in: 3, share: 1 },
         { in: 1, share: 0 },
       ],
-      recorder: "运营-小陈",
-      note: "【样本】周报示例数据",
-      id: "0cc2d5c2-0038-5fd1-b992-f6932f0db6af",
-      sample: true,
     },
     {
       date: "2026-12-06",
@@ -49,10 +41,6 @@
         { in: 4, share: 2 },
         { in: 2, share: 1 },
       ],
-      recorder: "运营-小王",
-      note: "【样本】次日对比示例",
-      id: "1cda1192-fa5d-5df8-8c29-ec1e8767ce5f",
-      sample: true,
     },
   ];
 
@@ -202,10 +190,9 @@
             return `<td>${l.in}/${l.share}<div class="pct">${rate}</div></td>`;
           })
           .join("");
-        const sample = r.sample ? `<span class="sample-tag">样本</span>` : "";
         return `<tr>
           <td>${r.date}</td>
-          <td>${r.leader}${sample}</td>
+          <td>${r.leader}</td>
           <td>${r.totalIn}</td>
           <td>${r.unheld}</td>
           <td class="pct">${fmtPct(r.unheldRate)}</td>
