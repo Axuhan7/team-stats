@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f3d3e" />
+  <title>团队统计 · 下载与查看</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=IBM+Plex+Sans:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand">
+      <p class="brand-mark">TEAM STATS</p>
+      <h1>团队统计</h1>
+      <p class="lede">手机可直接下载 Excel / CSV，并查看日期、负责人与层级人数（在分享＝已成功分享）。</p>
+    </div>
+    <div class="downloads">
+      <a class="btn btn-primary" id="btn-xlsx" href="./data/team-stats.xlsx" download="team-stats.xlsx">下载 Excel</a>
+      <div class="csv-links">
+        <a class="btn btn-ghost" href="./data/team-stats-每日录入.csv" download="team-stats-每日录入.csv">每日录入 CSV</a>
+        <a class="btn btn-ghost" href="./data/team-stats-汇总对比.csv" download="team-stats-汇总对比.csv">汇总对比 CSV</a>
+      </div>
+      <p class="hint">CSV 为 UTF-8 BOM，Excel / 手机 Numbers 可正确显示中文。</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="kpi-title">
+      <div class="panel-head">
+        <h2 id="kpi-title">样本总览</h2>
+        <p>口径：各层在分享合计＝有效成功；整体有效分享率＝有效成功 ÷ 各层在仓合计</p>
+      </div>
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="daily-title">
+      <div class="panel-head">
+        <h2 id="daily-title">每日录入</h2>
+        <p>日期 + 小团队负责人 + 层级在仓 / 在分享；右侧为自动计算占比与有效成功</p>
+      </div>
+      <div class="table-wrap">
+        <table id="daily-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="level-title">
+      <div class="panel-head">
+        <h2 id="level-title">层级对比</h2>
+        <p>1～5 级：在仓 vs 在分享（有效成功）立柱对比</p>
+      </div>
+      <div class="legend">
+        <span><i class="swatch in"></i>在仓</span>
+        <span><i class="swatch share"></i>在分享（有效成功）</span>
+      </div>
+      <div class="bars" id="level-bars" role="img" aria-label="层级在仓与在分享对比图"></div>
+    </section>
+
+    <section class="panel two-col" aria-labelledby="rollup-title">
+      <div>
+        <div class="panel-head">
+          <h2 id="rollup-title">按负责人</h2>
+          <p>横向对比各小团队有效成功</p>
+        </div>
+        <div class="bars compact" id="leader-bars"></div>
+        <div class="table-wrap">
+          <table id="leader-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="panel-head">
+          <h2>按日期</h2>
+          <p>日度在仓与有效成功</p>
+        </div>
+        <div class="bars compact" id="date-bars"></div>
+        <div class="table-wrap">
+          <table id="date-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel note">
+      <h2>使用提示</h2>
+      <ul>
+        <li>手机 Cursor 无法预览 xlsx 时，请用本页的「下载 Excel」或 CSV 链接，再用 Numbers / WPS / Excel 打开。</li>
+        <li>正式录入时把「是否样本」改为「否」或留空；本页当前展示的是与工作簿一致的 3 行样本。</li>
+        <li>完整带公式与图表的工作簿仍在项目文档：<code>docs/team-stats.xlsx</code>。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>样本数据 · 在分享人数仅计已成功分享</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
