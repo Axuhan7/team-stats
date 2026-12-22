@@ -4,20 +4,18 @@
 
 > **手机打开说明**：Cursor 移动端无法预览 xlsx（提示文件过大或非文本）。请改用系统浏览器直接下载：
 >
-> 1. **Excel（推荐）** — GitHub Release（公开，无需登录）  
->    https://github.com/Axuhan7/team-stats/releases/download/v1.0.1/team-stats.xlsx
-> 2. **CSV**  
->    - 每日录入：https://github.com/Axuhan7/team-stats/releases/download/v1.0.1/team-stats-daily.csv  
->    - 汇总对比：https://github.com/Axuhan7/team-stats/releases/download/v1.0.1/team-stats-summary.csv  
->    - 库内副本：`docs/team-stats-每日录入.csv`、`docs/team-stats-汇总对比.csv`（UTF-8 BOM）
-> 3. **备用 raw**：https://raw.githubusercontent.com/Axuhan7/team-stats/main/team-stats.xlsx  
-> 4. **单页下载器**：`docs/team-stats-下载.html` · 网页预览：`/agent/team-stats-web/`
+> 1. **Excel（含积分排名的新文件）** 目前在项目库：`docs/team-stats.xlsx`。GitHub Release v1.1.0 待推送后才会有公开下载链。
+> 2. **上一版公开下载（尚无积分排名）**：https://github.com/Axuhan7/team-stats/releases/download/v1.0.1/team-stats.xlsx
+> 3. **CSV 库内副本（UTF-8 BOM）**：`docs/team-stats-每日录入.csv`、`docs/team-stats-汇总对比.csv`、`docs/team-stats-积分录入.csv`、`docs/team-stats-积分排名.csv`
+> 4. **单页下载器**：`docs/team-stats-下载.html`
 
 ## 工作表一览
 
 | 工作表 | 用途 |
 |--------|------|
 | **每日录入** | 按「日期 + 小团队负责人」逐行录入原始人数；右侧自动算占比与有效成功 |
+| **积分录入** | 录入执垣名称、帮扶积分、个人积分；自动算积分与 RANK.EQ 排名 |
+| **积分排名** | 按积分从高到低自动重排，并附前 15 名立柱图 |
 | **汇总对比** | 按负责人、按日期汇总；含三张立柱对比图（层级 / 负责人 / 日期） |
 | **口径说明** | 表内字段速查（与本文一致） |
 
@@ -72,6 +70,26 @@
 3. **按日期：各层在仓合计 vs 有效成功** — 看日度变化
 
 录入「每日录入」后，层级图会按约 200 行范围自动重算；负责人/日期图需在对应键列补上新的负责人或日期后才会出现新柱。
+
+## 积分排名（来自《文字文稿1.docx》）
+
+来源为执垣七区竞选群优秀领航者积分公布，日期 **2026-11-26**。共 58 行（重复排版表已去重）。
+
+在「积分录入」填写：**日期**、**执垣名称**、**帮扶积分**、**个人积分**。不要手填积分和排名。
+
+| 字段 | 公式 | 含义 |
+|------|------|------|
+| 积分 | `帮扶积分 + 个人积分` | 按原文「积分获得方式」两项相加，不另发明计分 |
+| 排名 | `RANK.EQ(积分, 积分列, 0)` | 积分越高名次越前；**同分同名次，下一名跳号** |
+| 积分获得方式 | 由帮扶/个人积分自动拼出 | 与原文表述一致 |
+| 原文积分 | 照录原文「积分」栏 | 仅供核对 |
+| 积分排名表 | `LARGE` + `INDEX` | 按积分从高到低重排；同分按录入先后 |
+
+假设（原文不够清楚或自相矛盾处）：
+
+- 「谁在花港观鱼」原文积分栏写 **37**，但获得方式为帮扶 6 + 个人 1，且原文排在 10 分之后。本表积分按 **7** 计，原文 37 仍保留并标出不一致。
+- 原文「排名」是连续名次（如 3、3 之后是 4）；本表按用户要求使用 **RANK.EQ**（3、3 之后是 5）。
+- 姓名「1晓晓」按原文保留。`Djr123` 在 3 分与 1 分各出现一次，按原文保留两行。
 
 ## 样本数据
 
