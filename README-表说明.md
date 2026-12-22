@@ -14,6 +14,13 @@
 >    - 库内副本：`docs/team-stats-每日录入.csv`、`docs/team-stats-汇总对比.csv`、`docs/team-stats-积分录入.csv`、`docs/team-stats-积分排名.csv`（UTF-8 BOM）
 > 3. **备用 raw**：https://raw.githubusercontent.com/Axuhan7/team-stats/main/team-stats.xlsx  
 > 4. **单页下载器**：`docs/team-stats-下载.html`
+>
+> **积分公布（按原文格式，仅按积分从高到低重排）**  
+> 列仍为：排名、执垣名称、积分获得方式、积分。标题与落款保持原文。  
+> - 网页：https://github.com/Axuhan7/team-stats/releases/download/v1.2.0/score-notice-ranked.html  
+> - Word：https://github.com/Axuhan7/team-stats/releases/download/v1.2.0/score-notice-ranked.docx  
+> - Excel：https://github.com/Axuhan7/team-stats/releases/download/v1.2.0/score-notice-ranked.xlsx  
+> 库内副本：`docs/积分公布-排名.html`、`docs/积分公布-排名.docx`、`docs/积分公布-排名.xlsx`
 
 ## 工作表一览
 
