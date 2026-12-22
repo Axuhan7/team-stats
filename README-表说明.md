@@ -5,12 +5,12 @@
 > **手机打开说明**：Cursor 移动端无法预览 xlsx（提示文件过大或非文本）。请改用系统浏览器直接下载：
 >
 > 1. **Excel（推荐）** — GitHub Release（公开，无需登录）  
->    https://github.com/Axuhan7/team-stats/releases/download/v1.1.0/team-stats.xlsx
+>    https://github.com/Axuhan7/team-stats/releases/download/v1.1.1/team-stats.xlsx
 > 2. **CSV**  
->    - 每日录入：https://github.com/Axuhan7/team-stats/releases/download/v1.1.0/team-stats-daily.csv  
->    - 汇总对比：https://github.com/Axuhan7/team-stats/releases/download/v1.1.0/team-stats-summary.csv  
->    - 积分录入：https://github.com/Axuhan7/team-stats/releases/download/v1.1.0/team-stats-score-entry.csv  
->    - 积分排名：https://github.com/Axuhan7/team-stats/releases/download/v1.1.0/team-stats-score-rank.csv  
+>    - 每日录入：https://github.com/Axuhan7/team-stats/releases/download/v1.1.1/team-stats-daily.csv  
+>    - 汇总对比：https://github.com/Axuhan7/team-stats/releases/download/v1.1.1/team-stats-summary.csv  
+>    - 积分录入：https://github.com/Axuhan7/team-stats/releases/download/v1.1.1/team-stats-score-entry.csv  
+>    - 积分排名：https://github.com/Axuhan7/team-stats/releases/download/v1.1.1/team-stats-score-rank.csv  
 >    - 库内副本：`docs/team-stats-每日录入.csv`、`docs/team-stats-汇总对比.csv`、`docs/team-stats-积分录入.csv`、`docs/team-stats-积分排名.csv`（UTF-8 BOM）
 > 3. **备用 raw**：https://raw.githubusercontent.com/Axuhan7/team-stats/main/team-stats.xlsx  
 > 4. **单页下载器**：`docs/team-stats-下载.html`
